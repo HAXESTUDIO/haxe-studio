@@ -1,0 +1,155 @@
+<!-- Existing HAXE STUDIO HTML structure -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAXE STUDIO — Forge Your Cyber Arsenal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <h1>HAXE STUDIO</h1>
+      <span class="subtitle">Forge Your Cyber Arsenal</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+<li><a href="courses.html">Courses</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="community.html">Community</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+      </ul>
+    </nav>
+
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>HAXE STUDIO</h1>
+      <h2 id="typing-text"></h2>
+      <p class="lead">Industry-led courses in penetration testing, Kali Linux, Termux automation and offensive security — practical labs, real-world projects, and placement-focused mentorship.</p>
+      <a href="#courses" class="btn enroll">Explore Courses</a>
+    </div>
+  </section>
+
+  <section class="courses" id="courses">
+    <div class="section-header">
+      <h2>Our Courses</h2>
+      <p class="section-sub">Professional track — structured modules, downloadable resources, lifetime access, and certificate of completion.</p>
+    </div>
+
+    <div class="course-grid fade-section">
+      <article class="course-card">
+        <h3>Kali Linux — Professional Track</h3>
+        <p>Comprehensive course covering installation, toolchain, vulnerability scanning, exploitation workflows and reporting. Hands-on labs and real-world exercises.</p>
+        <div class="course-meta">
+          <span class="price">₹8,788</span>
+          <a href="#" class="btn buy">Enroll — ₹8,788</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <h3>Termux Hacking — Mobile Offensive Toolkit</h3>
+        <p>Turn your Android device into a portable pentest environment. Topics: Termux setup, scripting, automation, and safe, ethical testing techniques.</p>
+        <div class="course-meta">
+          <span class="price">₹7,005</span>
+          <a href="#" class="btn buy">Enroll — ₹7,005</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <h3>Metasploit — Exploitation & Payloads</h3>
+        <p>Deep dive into Metasploit framework: module development, custom payloads, pivoting, and post-exploitation—built for practical competency.</p>
+        <div class="course-meta">
+          <span class="price">₹7,890</span>
+          <a href="#" class="btn buy">Enroll — ₹7,890</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="blog" id="blog">
+    <div class="section-header">
+      <h2>From the Lab</h2>
+      <p class="section-sub">Short, practical articles and tool-guides written by our trainers.</p>
+    </div>
+
+    <div class="blog-grid fade-section">
+      <article class="blog-post">
+        <div class="thumbnail"></div>
+        <h3>Top 5 Kali Linux Tools</h3>
+        <p>Essential tools every pentester should master—quick start guides, usage tips and lab exercises.</p>
+        <a href="#" class="read-more">Read More</a>
+      </article>
+
+      <article class="blog-post">
+        <div class="thumbnail"></div>
+        <h3>Getting Started with Termux</h3>
+        <p>Step-by-step Termux setup, recommended packages and safe practices for mobile testing.</p>
+        <a href="#" class="read-more">Read More</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="community" id="community">
+    <h2>Join Our Community</h2>
+    <p>Connect with students and professionals on our exclusive Discord — project help, CTFs, and weekly office hours.</p>
+    <a href="#" class="btn join">Join Discord</a>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#courses">Courses</a>
+        <a href="#blog">Blog</a>
+        <a href="#community">Community</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-meta">
+        <p>© 2025 HAXE STUDIO. All rights reserved.</p>
+        <p class="small">Prices are shown in Indian Rupees (INR) and are approximate. For international students or corporate pricing, contact us for an invoice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Animation Script -->
+  <script>
+    // Typing Effect
+    const text = 'Forge Your Cyber Arsenal';
+    let index = 0;
+    function typeEffect() {
+      if (index < text.length) {
+        document.getElementById('typing-text').innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 100);
+      }
+    }
+    window.onload = typeEffect;
+
+    // Scroll Fade-In
+    const fadeSections = document.querySelectorAll('.fade-section');
+    const fadeIn = () => {
+      fadeSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          section.style.opacity = 1;
+          section.style.transform = 'translateY(0)';
+        }
+      });
+    };
+    window.addEventListener('scroll', fadeIn);
+
+    // Initial state
+    fadeSections.forEach(section => {
+      section.style.opacity = 0;
+      section.style.transform = 'translateY(50px)';
+      section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HAXE STUDIO — Courses</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar centered">
+    <div class="logo">
+      <h1>HAXE STUDIO</h1>
+      <div class="subtitle">Forge Your Cyber Arsenal</div>
+    </div>
+
+    <nav class="nav-center">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <h1>Courses</h1>
+      <p>Choose your path — each course is designed to build real-world cyber skills from beginner to advanced levels.</p>
+    </section>
+
+    <section class="courses">
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard">
+    <h2>📊 HAXE STUDIO Admin Dashboard</h2>
+    <ul id="statsList"></ul>
+    <div class="admin-actions">
+      <button id="exportCsv">Export CSV</button>
+      <button id="resetStats">Reset Stats</button>
+      <button id="closeAdmin">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Opening WhatsApp… please wait</div>
+
+  <!-- Scroll to top -->
+  <button id="toTop" title="Back to top">▲</button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="blog.html">Blog</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>© 2025 HAXE STUDIO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const courses = [
+      { name: 'Kali Linux — Professional Track', price: '₹8,788', offer: 'Now ₹6,999', badge: true },
+      { name: 'Termux Hacking — Mobile Offensive Toolkit', price: '₹7,005' },
+      { name: 'Metasploit — Exploitation & Payloads', price: '₹7,890' },
+      { name: 'Ethical Hacking — Complete Masterclass', price: '₹9,499' },
+      { name: 'Mobile Hacking — Android & iOS Security', price: '₹8,250' },
+      { name: 'Phishing & Social Engineering', price: '₹6,499' },
+      { name: 'Web App Pentesting — OWASP Top 10', price: '₹7,299' },
+      { name: 'Network Penetration Testing', price: '₹7,750' },
+      { name: 'Reverse Engineering & Malware Analysis', price: '₹8,999' },
+      { name: 'Cloud Security Fundamentals', price: '₹8,250' }
+    ];
+
+    const waNumber = '919059970025';
+    const grid = document.getElementById('courseGrid');
+
+    // Build Courses
+    courses.forEach(c => {
+      const article = document.createElement('article');
+      article.className = 'course-card';
+      const badgeHtml = c.badge ? `<span class="badge">Limited Offer</span>` : '';
+      const priceHtml = c.offer
+        ? `<span class="old-price">${c.price}</span><span class="new-price">${c.offer}</span>`
+        : `<span class="price">${c.price}</span>`;
+      article.innerHTML = `
+        <div class="card-head">
+          <h3>${c.name}</h3>
+          ${badgeHtml}
+        </div>
+        <p class="card-desc">${getShortDesc(c.name)}</p>
+        <ul class="course-features">
+          <li>Practical labs</li>
+          <li>Lifetime community access</li>
+          <li>Certificate of completion</li>
+        </ul>
+        <div class="course-meta">
+          ${priceHtml}
+          <a class="btn buy" href="https://wa.me/${waNumber}?text=${encodeURIComponent('Hello HAXE STUDIO! I want to enroll in ' + c.name)}" data-course="${c.name}" target="_blank">Enroll Now</a>
+        </div>`;
+      grid.appendChild(article);
+    });
+
+    function getShortDesc(name) {
+      if (name.toLowerCase().includes('kali')) return 'Complete Kali Linux training with labs and real-world exercises.';
+      if (name.toLowerCase().includes('termux')) return 'Mobile pentesting with Termux — setup, scripting and automation.';
+      if (name.toLowerCase().includes('metasploit')) return 'Exploit development, payloads and post-exploitation workflows.';
+      if (name.toLowerCase().includes('ethical')) return 'End-to-end ethical hacking curriculum with CTF practice.';
+      if (name.toLowerCase().includes('mobile')) return 'App analysis, instrumentation and mobile exploit chains.';
+      if (name.toLowerCase().includes('phishing')) return 'Phishing simulations, social engineering and red-team tactics.';
+      if (name.toLowerCase().includes('web app')) return 'OWASP Top 10, Burp Suite and real-world web labs.';
+      if (name.toLowerCase().includes('network')) return 'Nmap, Wireshark and enterprise network assessment labs.';
+      if (name.toLowerCase().includes('reverse')) return 'Static/dynamic analysis with IDA/Ghidra and sandboxing.';
+      if (name.toLowerCase().includes('cloud')) return 'Cloud misconfigurations, IAM and attack simulations.';
+      return 'Practical cybersecurity course from HAXE STUDIO.';
+    }
+
+    // Admin Dashboard
+    const adminDashboard = document.getElementById('adminDashboard');
+    const statsList = document.getElementById('statsList');
+    const resetBtn = document.getElementById('resetStats');
+    const exportCsvBtn = document.getElementById('exportCsv');
+    const closeAdminBtn = document.getElementById('closeAdmin');
+    let stats = JSON.parse(localStorage.getItem('haxeStats') || '{}');
+
+    function updateStats(course) {
+      stats[course] = (stats[course] || 0) + 1;
+      localStorage.setItem('haxeStats', JSON.stringify(stats));
+    }
+
+    function renderAdmin() {
+      stats = JSON.parse(localStorage.getItem('haxeStats') || '{}');
+      statsList.innerHTML = '';
+      const entries = Object.entries(stats);
+      if (entries.length === 0) statsList.innerHTML = '<li>No enroll clicks yet.</li>';
+      else entries.forEach(([course, count]) => {
+        const li = document.createElement('li');
+        li.textContent = `${course}: ${count} Enroll Clicks`;
+        statsList.appendChild(li);
+      });
+    }
+
+    function showAdmin() { renderAdmin(); adminDashboard.classList.add('show'); }
+    function hideAdmin() { adminDashboard.classList.remove('show'); }
+
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key === 'h') showAdmin();
+      if (e.key === 'Escape') hideAdmin();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      localStorage.removeItem('haxeStats');
+      renderAdmin();
+    });
+
+    exportCsvBtn.addEventListener('click', () => {
+      const statObj = JSON.parse(localStorage.getItem('haxeStats') || '{}');
+      let csv = 'course,clicks\\n';
+      Object.entries(statObj).forEach(([k,v]) => { csv += `"${k.replace(/"/g,'')}",${v}\\n`; });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'haxe_enroll_stats.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    closeAdminBtn.addEventListener('click', hideAdmin);
+
+    // UX Effects
+    const toast = document.getElementById('toast');
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1900);
+    }
+
+    // Enroll button click
+    setTimeout(() => {
+      const enrollButtons = document.querySelectorAll('.btn.buy');
+      enrollButtons.forEach(btn => {
+        btn.addEventListener('click', e => {
+          const course = btn.getAttribute('data-course');
+          try { updateStats(course); } catch(err) {}
+          showToast('Opening WhatsApp… please wait');
+          const href = btn.getAttribute('href');
+          setTimeout(() => window.open(href, '_blank'), 420);
+        });
+      });
+    }, 300);
+
+    // Scroll fade-in
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('inview');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    setTimeout(() => {
+      document.querySelectorAll('.course-card').forEach(c => io.observe(c));
+    }, 400);
+
+    // Scroll to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 280) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  });
+  </script>
+</body>
+</html>

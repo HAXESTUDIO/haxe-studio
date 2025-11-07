@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAXE STUDIO — Contact Us</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <h1>HAXE STUDIO</h1>
+      <span class="subtitle">Forge Your Cyber Arsenal</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="auth-buttons">
+      <a href="#" class="btn login">Login</a>
+      <a href="#" class="btn signup">Sign up</a>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <h1>Contact Us</h1>
+    <p>Have a project, question, or collaboration idea? Reach out to our team — we’ll get back within 24 hours.</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <h2>Send a Message</h2>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="example@email.com">
+
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Type your message..."></textarea>
+
+        <button type="submit" class="btn enroll">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h2>Reach Us Directly</h2>
+        <p>📧 Email: <a href="mailto:haxeestudio@gmail.com">haxeestudio@gmail.com</a></p>
+        <p>💬 WhatsApp: <a href="https://wa.me/919059970025" target="_blank">+91 90599 70025</a></p>
+        <p>📸 Instagram: <a href="https://instagram.com/haxe.studio" target="_blank">@haxe.studio</a></p>
+        <p>📍 Hyderabad, India</p>
+
+        <div class="social-links">
+          <a href="#" class="btn join">Join Discord</a>
+          <a href="https://instagram.com/haxe.studio" target="_blank" class="btn buy">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="blog.html">Blog</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>© 2025 HAXE STUDIO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const whatsappNumber = '919059970025';
+      const url = `https://wa.me/${whatsappNumber}?text=Hello%20HAXE%20STUDIO!%0AName:%20${encodeURIComponent(name)}%0AEmail:%20${encodeURIComponent(email)}%0AMessage:%20${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
